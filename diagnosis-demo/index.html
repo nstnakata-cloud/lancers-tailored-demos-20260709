@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>診断ツール検証版 試作品</title>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Proposal prototype / Diagnosis MVP</p>
+            <h1>思考や行動の分析・診断ツール<br />検証版MVP</h1>
+            <p class="lead">
+              MBTIや適性診断サイトのように、質問回答からタイプ判定、結果ページ、アクセス解析用イベントまでを仮実装した検証版です。
+            </p>
+          </div>
+          <div class="brief-card">
+            <dl>
+              <dt>想定案件</dt><dd>本格サービス前の検証版</dd>
+              <dt>優先事項</dt><dd>低コスト・短納期・解析しやすさ</dd>
+              <dt>展開想定</dt><dd>同系統サイトの複数制作</dd>
+              <dt>提案額</dt><dd>100,000円〜 税抜</dd>
+            </dl>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="impact-strip">
+          <div class="impact-card">
+            <span class="tag">検証のゴール</span>
+            <strong>2週間で「本制作に進むか」を数字で判断</strong>
+            <p class="muted">完成品を作り込む前に、回答完了率、結果クリック率、登録/問い合わせ率を見ます。</p>
+          </div>
+          <div class="impact-card">
+            <span class="tag">GO判断ライン</span>
+            <div class="formula">完了率70%以上 + 結果CTAクリック25%以上 + タイプ偏り50%未満</div>
+            <p class="muted">初期版は8問で反応を見て、本番前に質問数と監修範囲を調整します。</p>
+          </div>
+        </section>
+
+        <div class="toolbar" id="modeTabs">
+          <button class="active" data-view="user">回答画面</button>
+          <button data-view="logic">診断ロジック</button>
+          <button data-view="analytics">検証指標</button>
+          <button data-view="config">横展開設定</button>
+        </div>
+
+        <section id="user" class="view active">
+          <div class="grid-2">
+            <form id="quizForm" class="panel question-list"></form>
+            <aside id="resultPanel" class="panel result-panel">
+              <span class="tag">結果ページ</span>
+              <h2>回答後にタイプを表示</h2>
+              <p class="muted">8問すべて回答すると、タイプ、特徴、次の行動提案が表示されます。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section id="logic" class="view">
+          <div class="panel">
+            <span class="tag">管理・編集想定</span>
+            <h2>質問・スコア・結果タイプの設計</h2>
+            <div class="table-wrap">
+              <table id="logicTable">
+                <thead>
+                  <tr>
+                    <th>質問</th>
+                    <th>選択肢A</th>
+                    <th>加点</th>
+                    <th>選択肢B</th>
+                    <th>加点</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="analytics" class="view">
+          <div class="grid-4">
+            <div class="metric"><span class="label">回答完了率</span><span class="value" id="completionRate">0%</span></div>
+            <div class="metric"><span class="label">回答済み</span><span class="value" id="answeredCount">0/8</span></div>
+            <div class="metric"><span class="label">タイプ偏り</span><span class="value" id="biasRate">未判定</span></div>
+            <div class="metric"><span class="label">結果クリック</span><span class="value" id="ctaRate">0%</span></div>
+          </div>
+          <div class="panel section-gap">
+            <h2>検証版で取るべきデータ</h2>
+            <p class="muted">この画面での回答操作に合わせて数値が更新されます。実案件ではGA4/GTM等へ同じイベントを送ります。</p>
+            <ul class="check-list">
+              <li>quiz_start: 最初の回答を押した数</li>
+              <li>question_answered: 質問ごとの回答数と離脱率</li>
+              <li>result_view: タイプ別の分布</li>
+              <li>result_cta_click: 結果ページから問い合わせや登録に進んだ割合</li>
+              <li id="analyticsDecision">判断例: まだ回答がないため、完了率と結果クリックを計測中。</li>
+            </ul>
+          </div>
+          <div class="panel section-gap">
+            <h2>複数展開しやすい構成</h2>
+            <div class="timeline">
+              <div class="timeline-item"><strong>設定</strong><span>質問文、選択肢、結果タイプ、結果文を表で差し替え可能にする。</span></div>
+              <div class="timeline-item"><strong>公開</strong><span>まず1テーマで公開し、回答完了率と結果分布を確認する。</span></div>
+              <div class="timeline-item"><strong>改善</strong><span>離脱が多い質問や偏りが強いタイプを調整する。</span></div>
+              <div class="timeline-item"><strong>横展開</strong><span>同じ仕組みで別テーマの診断サイトを複製する。</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="config" class="view">
+          <div class="grid-2">
+            <div class="panel">
+              <span class="tag">設定方式</span>
+              <h2>質問セットを差し替えるだけで別診断を量産</h2>
+              <p class="muted">案件文の「同系統サイトを複数制作予定」に合わせ、診断テーマ、質問、結果タイプ、CTAを設定データ化する想定です。</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>設定項目</th><th>今回</th><th>別テーマ例</th></tr></thead>
+                  <tbody>
+                    <tr><td>テーマ</td><td>思考・行動タイプ</td><td>副業適性診断</td></tr>
+                    <tr><td>結果タイプ</td><td>設計/検証/伴走/分析</td><td>営業/制作/運用/管理</td></tr>
+                    <tr><td>CTA</td><td>詳しい診断へ誘導</td><td>無料相談へ誘導</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="panel">
+              <span class="tag">不安つぶし</span>
+              <h2>検証版として誠実に線引き</h2>
+              <ul class="risk-list">
+                <li><strong>初期版の精度は十分か</strong>8問で反応を見て、偏りが出た質問から本番前に調整します。</li>
+                <li><strong>解析しやすいか</strong>GA4等へイベント名を固定して送れる構造にします。</li>
+                <li><strong>横展開のたびに高くならないか</strong>デザインとロジックを共通化し、テーマ差し替え費用を抑えます。</li>
+              </ul>
+            </aside>
+          </div>
+          <div class="price-grid section-gap">
+            <div class="price-card"><span class="tag">検証版</span><b>100,000円〜</b><p class="muted">実働5〜7日想定。診断1テーマ、結果4タイプ、計測イベント設計。</p></div>
+            <div class="price-card"><span class="tag">本番化</span><b>180,000円〜</b><p class="muted">実働8日〜想定。質問追加、LP調整、フォーム連携、分析レポート。</p></div>
+            <div class="price-card"><span class="tag">横展開</span><b>60,000円〜/本</b><p class="muted">実働3日〜想定。設定差し替え中心で別テーマ診断を追加。</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">作成: nst_nakata / AI活用・診断LP・MVP検証向け試作品</footer>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>

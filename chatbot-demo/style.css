@@ -1,0 +1,89 @@
+.chat-panel {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-head,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.chat-head select {
+  min-width: 240px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.chat-log {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: #fbfcfd;
+  padding: 14px;
+  margin: 12px 0;
+  overflow: auto;
+  min-height: 340px;
+}
+
+.bubble {
+  width: fit-content;
+  max-width: min(720px, 92%);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: var(--soft-green);
+  border-color: #bddbd6;
+}
+
+.unknown-list {
+  color: var(--amber);
+  padding-left: 18px;
+}
+
+.faq-edit {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.faq-edit label {
+  font-weight: 800;
+}
+
+.compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.section-gap {
+  margin-top: 18px;
+}
+
+.mini-card {
+  padding: 16px;
+}
+
+@media (max-width: 640px) {
+  .chat-head,
+  .section-title {
+    display: block;
+  }
+
+  .chat-head select {
+    width: 100%;
+  }
+}

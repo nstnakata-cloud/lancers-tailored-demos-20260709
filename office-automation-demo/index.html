@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>マルワ物産様向け Excel業務自動化 試作品</title>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Proposal prototype / Office automation</p>
+            <h1>卸売業向け<br />受発注・請求・集計 自動化案</h1>
+            <p class="lead">
+              マルワ物産様の依頼文を想定し、食品・日用品卸売で毎日発生する転記、請求、在庫確認を小さく試すための試作品です。
+            </p>
+          </div>
+          <div class="brief-card">
+            <dl>
+              <dt>想定案件</dt><dd>卸売業の事務作業自動化</dd>
+              <dt>初期対象</dt><dd>受注一覧から請求・在庫確認</dd>
+              <dt>方法</dt><dd>Excel/VBA/GASから選定</dd>
+              <dt>提案額</dt><dd>100,000円〜 税抜</dd>
+            </dl>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="impact-strip">
+          <div class="impact-card">
+            <span class="tag">Before / After</span>
+            <strong>仮に請求書20社分なら、約100分 → 確認込み約25分へ</strong>
+            <p class="muted">1社5分の転記・確認を、未請求抽出と請求書下書き作成で短縮する想定です。</p>
+          </div>
+          <div class="impact-card">
+            <span class="tag">数字の根拠</span>
+            <div class="formula">仮定: 20社 × 5分 = 100分 / 自動下書き後 約1〜2分ずつ確認</div>
+            <p class="muted">この画面は数件のサンプルです。実際の社数・時間はヒアリング後に置き換えます。</p>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <a class="primary link-button" href="./maruwa-office-automation-sample.xlsx">Excelサンプルを開く</a>
+          <button id="runAutomation" class="secondary">自動集計を再実行</button>
+          <button id="approveInvoice" class="secondary">選択行を確認済みにする</button>
+        </div>
+
+        <section class="grid-3" id="metrics"></section>
+
+        <section class="grid-2 section-gap">
+          <div class="panel">
+            <span class="tag">毎日の受注一覧</span>
+            <h2>貼り付けるだけの元データ</h2>
+            <div class="table-wrap">
+              <table id="ordersTable">
+                <thead>
+                  <tr>
+                    <th>確認</th><th>注文日</th><th>取引先</th><th>商品</th><th>数量</th><th>単価</th><th>状態</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="panel">
+            <span class="tag">自動抽出</span>
+            <h2>今日見るべき作業</h2>
+            <ul id="todoList" class="todo-list"></ul>
+          </aside>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="section-title">
+            <div>
+              <span class="tag">小さく試す範囲</span>
+              <h2>初回は「未請求抽出」と「請求書作成」に絞る想定</h2>
+            </div>
+            <p class="muted">案件文の「まず一番手間のかかっている作業から」に合わせた進め方です。</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item"><strong>確認</strong><span>今使っているExcelを見せていただき、どの作業が一番時間を取っているか一緒に特定。</span></div>
+            <div class="timeline-item"><strong>試作</strong><span>既存Excelを壊さず、横に「自動集計」「請求書下書き」シートを追加。</span></div>
+            <div class="timeline-item"><strong>検証</strong><span>実データ数件で金額、税、取引先名、商品名のズレを人が確認してから確定。</span></div>
+            <div class="timeline-item"><strong>拡張</strong><span>うまくいった作業だけ、在庫、売上集計、月次レポートへ段階的に広げる。</span></div>
+          </div>
+        </section>
+
+        <section class="grid-2 section-gap">
+          <div class="panel">
+            <span class="tag">安全設計</span>
+            <h2>誤請求・請求漏れを防ぐための確認手順</h2>
+            <ul class="risk-list">
+              <li><strong>既存Excelを壊さない</strong>元ファイルはコピーして作業し、自動処理用のシートを横に追加します。</li>
+              <li><strong>いきなり送付しない</strong>請求書は下書き作成まで。担当者様が確認済みにしてから出力します。</li>
+              <li><strong>戻せる履歴を残す</strong>いつ、どの取引先を、いくらで下書き化したか変更履歴に残します。</li>
+            </ul>
+          </div>
+          <aside class="panel">
+            <span class="tag">かみ砕き説明</span>
+            <h2>専門用語なしの進め方</h2>
+            <ul class="plain-list">
+              <li><strong>マクロ</strong>Excelの中で「このボタンを押したら、この作業を順番にやる」と覚えさせる仕組みです。</li>
+              <li><strong>自動化</strong>人が判断する部分は残し、転記や集計のような繰り返しだけを任せます。</li>
+              <li><strong>検証</strong>最初は数件だけ試し、金額が合うか一緒に確認してから広げます。</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="section-title">
+            <div>
+              <span class="tag">請求書プレビュー</span>
+              <h2>未請求の取引先を自動で請求書化</h2>
+            </div>
+            <p class="muted">実案件では、既存Excelの形式に合わせて請求書テンプレートへ差し込みます。</p>
+          </div>
+          <div id="invoicePreview" class="invoice"></div>
+          <div class="price-grid section-gap">
+            <div class="price-card"><span class="tag">初期版</span><b>100,000円〜</b><p class="muted">実働5〜7日想定。既存Excel確認、未請求抽出、請求書下書き。</p></div>
+            <div class="price-card"><span class="tag">拡張</span><b>150,000円〜</b><p class="muted">実働8日〜想定。在庫、売上集計、月次レポートを段階追加。</p></div>
+            <div class="price-card"><span class="tag">保守</span><b>0円〜15,000円/月</b><p class="muted">自社運用なら0円。定期修正が必要な場合のみ。</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">作成: nst_nakata / 卸売業務の転記・請求・集計を小さく自動化する試作品</footer>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>

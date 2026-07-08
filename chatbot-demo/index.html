@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>内田商店様向け 問い合わせ自動化 試作品</title>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Proposal prototype / AI chatbot</p>
+            <h1>小規模商店向け<br />問い合わせ自動化の初期案</h1>
+            <p class="lead">
+              内田商店様の依頼文を想定し、「何をどう頼めばいいかわからない」状態からFAQ整理、費用感、未対応質問の回収までを確認できる試作品です。
+            </p>
+          </div>
+          <div class="brief-card">
+            <dl>
+              <dt>想定案件</dt><dd>小規模商店の問い合わせ削減</dd>
+              <dt>初期範囲</dt><dd>よくある質問 10〜20件</dd>
+              <dt>納品物</dt><dd>FAQ、簡易チャット、運用表</dd>
+              <dt>提案額</dt><dd>50,000円〜 税抜</dd>
+            </dl>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="impact-strip">
+          <div class="impact-card">
+            <span class="tag">Before / After</span>
+            <strong>仮に1日18件なら、8件前後を自動応答候補に</strong>
+            <p class="muted">営業時間、送料、支払い、返品など、毎回同じ説明になりやすい質問から先に減らす想定です。</p>
+          </div>
+          <div class="impact-card">
+            <span class="tag">数字の根拠</span>
+            <div class="formula">仮定: 8件 ÷ 18件 → 約45%を初期目標</div>
+            <p class="muted">実数はヒアリング後に置き換えます。最初の2週間は削減率より、誤回答しない分類と未対応質問の回収を優先します。</p>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel chat-panel">
+            <div class="chat-head">
+              <div>
+                <span class="tag">顧客画面</span>
+                <h2>よくある質問の自動応答</h2>
+              </div>
+              <select id="sampleQuestion" aria-label="サンプル質問">
+                <option value="">質問例を選択</option>
+                <option>営業時間を教えてください</option>
+                <option>送料はいくらですか？</option>
+                <option>法人の請求書払いはできますか？</option>
+                <option>返品や交換はできますか？</option>
+                <option>ギフト包装はありますか？</option>
+              </select>
+            </div>
+            <div id="chatLog" class="chat-log">
+              <div class="bubble bot">こんにちは。営業時間、配送、支払い、返品などについてお答えします。</div>
+            </div>
+            <form id="chatForm" class="input-row">
+              <input id="chatInput" placeholder="例: 法人の請求書払いはできますか？" autocomplete="off" />
+              <button class="primary" type="submit">回答</button>
+            </form>
+          </div>
+
+          <aside class="panel">
+            <span class="tag">管理画面</span>
+            <h2>運用側で見えること</h2>
+            <div class="grid-3 compact">
+              <div class="metric"><span class="label">FAQヒット率</span><span class="value" id="hitRate">未計測</span></div>
+              <div class="metric"><span class="label">FAQ件数</span><span class="value" id="faqCount">0</span></div>
+              <div class="metric"><span class="label">要確認</span><span class="value" id="unknownCount">0</span></div>
+            </div>
+            <div class="split-note">
+              わからない質問はAIに無理に答えさせず、必ず担当者確認へ逃がします。誤回答を減らすための初期版です。
+            </div>
+            <ul class="plain-list">
+              <li><strong>店主様が直せる</strong>FAQ文面は表で管理し、営業時間や送料の変更を自分で反映できる形にします。</li>
+              <li><strong>既存導線に乗せる</strong>Webサイトだけでなく、LINEやInstagram DMへの導線も初期確認します。</li>
+            </ul>
+            <form id="faqEditForm" class="faq-edit">
+              <h3>FAQ編集プレビュー</h3>
+              <label for="faqEditText">営業時間の回答文を変更</label>
+              <textarea id="faqEditText" rows="3">平日10:00〜18:00を想定しています。営業時間外の問い合わせは翌営業日に確認します。</textarea>
+              <button class="secondary" type="submit">回答文を反映</button>
+            </form>
+            <h3>未対応質問リスト</h3>
+            <ul id="unknownList" class="unknown-list">
+              <li>未対応質問は自動でここに保存します。</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="section-title">
+            <div>
+              <span class="tag">FAQ設計表</span>
+              <h2>最初に整える回答テンプレート</h2>
+            </div>
+            <p class="muted">案件文に合わせ、商店で発生しやすい質問から仮設定しています。</p>
+          </div>
+          <div class="table-wrap">
+            <table id="faqTable">
+              <thead>
+                <tr>
+                  <th>カテゴリ</th>
+                  <th>想定質問</th>
+                  <th>自動回答</th>
+                  <th>担当者確認</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="grid-3 section-gap">
+          <div class="mini-card"><h3>1. FAQを整理</h3><p>現在多い質問を10〜20件ほど伺い、回答文の表現を店舗向けに調整します。</p></div>
+          <div class="mini-card"><h3>2. 小さく設置</h3><p>フォーム、サイト埋め込み、LINE導線など、既存運用に合わせて軽く始めます。</p></div>
+          <div class="mini-card"><h3>3. 改善を継続</h3><p>未対応質問を回収し、FAQを増やして問い合わせ削減率を高めます。</p></div>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="section-title">
+            <div>
+              <span class="tag">不安つぶし</span>
+              <h2>小規模商店で怖い点を先に潰す設計</h2>
+            </div>
+            <p class="muted">「できるか」よりも「失敗しないか」を先に確認します。</p>
+          </div>
+          <ul class="risk-list">
+            <li><strong>間違った回答をしないか</strong>金額、在庫、個別条件は自動回答せず「担当者確認」に逃がします。</li>
+            <li><strong>更新に毎回費用がかからないか</strong>営業時間、送料、返品条件などは店主様が表で直せる形にします。</li>
+            <li><strong>追加費用が読めるか</strong>初期版、本番化、月額保守を分けて提示し、必要な段階だけ進めます。</li>
+          </ul>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="section-title">
+            <div>
+              <span class="tag">費用感と納品範囲</span>
+              <h2>50,000円〜でまず確認できる初期版</h2>
+            </div>
+            <p class="muted">案件文の「費用感も知りたい」に直接答えるための仮見積です。</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item"><strong>1日目</strong><span>問い合わせ内容をヒアリングし、FAQ候補を分類します。</span></div>
+            <div class="timeline-item"><strong>2〜4日目</strong><span>回答文、担当者確認ルール、設置方式を仮決定します。</span></div>
+            <div class="timeline-item"><strong>5〜10日目</strong><span>簡易チャット/フォームを構築し、スマホ表示まで確認します。</span></div>
+            <div class="timeline-item"><strong>納品後</strong><span>未対応質問を見ながらFAQを増やし、削減率を改善します。</span></div>
+          </div>
+          <div class="price-grid section-gap">
+            <div class="price-card"><span class="tag">初期版</span><b>50,000円〜</b><p class="muted">実働3〜5日想定。FAQ10〜20件、簡易チャット、未対応質問リスト。</p></div>
+            <div class="price-card"><span class="tag">本番化</span><b>80,000円〜</b><p class="muted">実働5〜8日想定。既存サイト/LINE等への設置、回答文調整。</p></div>
+            <div class="price-card"><span class="tag">月額</span><b>0円〜10,000円</b><p class="muted">自社更新なら0円。月次FAQ改善を依頼する場合のみ保守。</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">作成: nst_nakata / 案件文に合わせた先出し試作品</footer>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
